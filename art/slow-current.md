@@ -1,0 +1,13 @@
+# Slow Current
+
+*An algorithmic philosophy for the Rise hero*
+
+Sound is not a thing but a motion through a medium, a pressure that travels without the air itself going anywhere. Slow Current treats the hero as that medium. Thousands of hair-thin filaments are carried across a dark field. None of them is the subject. The subject is the invisible current they reveal, the way iron filings show a magnetic field or silt shows the shape of a riverbed. Each line is evidence. The artwork is the force.
+
+The current is built in layers. Underneath, a seeded gradient-noise field moves through a third dimension, time, so the whole surface breathes instead of looping. Over that sits a gentle, steady drift that gives the composition one direction it always returns to, like a tide under the chop. Woven through both is a quiet harmonic term: a fundamental and its overtones, each weaker than the one before, adding standing ripples to the flow. You don't see it directly. You feel the field fall into almost-periodic swells, the way a held note has a grain. The balance between noise, drift and harmonics was tuned by careful iteration until no single layer dominates.
+
+Every filament lives a short life. It is born at a seeded point, fades in, travels with the current, fades out, and is reborn elsewhere. Lifespans are staggered, so the field never pulses or empties. It renews itself continuously, like a sustained tone made of countless small vibrations. Trails are redrawn from exact position history instead of smeared with translucent overlays, so the lines stay crisp, thin and exact, with none of the grey residue of cheaper techniques. This is where the craft lives: velocities are smoothed so every bend is a curve rather than a kink, and the draw calls are batched so many thousands of lines run at full frame rate.
+
+The cursor is a listener entering the room. Near it the current parts. Filaments bend around a soft, eased pressure zone with a quadratic falloff, then close again once the pointer passes, like water around a hand. The response is deliberately damped, so the field acknowledges the visitor without being startled by them.
+
+Colour is restraint: warm sand on near-black, with a rare sandstone accent and an occasional brighter strand, like light catching one fibre. Opacity follows each life's envelope, so density comes from overlap rather than brightness. Determinism is non-negotiable. A seed is a score: the same number always performs the same piece, and choosing a seed means choosing a recording. The result should read as a meticulously crafted, deeply considered system, the product of patient refinement and real computational craft, never a demo of a flow field.

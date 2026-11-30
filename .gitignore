@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local-only copy of the Slow Current explorer for seed picking
+/public/_art-tmp/

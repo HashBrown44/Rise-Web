@@ -58,10 +58,10 @@ export function WhyChooseUs() {
     <section
       id="why-us"
       ref={sectionRef}
-      className="relative isolate z-10 bg-background px-4 py-28 sm:px-8 md:flex md:h-screen md:flex-col md:justify-center md:overflow-hidden md:py-0"
+      className="relative isolate z-10 px-4 py-28 sm:px-8 md:flex md:h-screen md:flex-col md:justify-center md:overflow-hidden md:py-0"
     >
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="nebula-cloud absolute left-1/2 top-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 opacity-60" />
+        <div className="nebula-cloud absolute left-1/2 top-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 opacity-35" />
       </div>
 
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-16 md:max-w-none md:px-[8vw]">

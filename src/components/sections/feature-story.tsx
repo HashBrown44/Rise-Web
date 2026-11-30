@@ -1,7 +1,6 @@
 "use client";
 
 import { Rocket, ShieldCheck, Timer } from "lucide-react";
-import { StarField } from "@/components/ui/star-field";
 import { Reveal, WipeReveal } from "@/components/ui/reveal";
 
 const FEATURES = [
@@ -25,10 +24,7 @@ const FEATURES = [
 export function FeatureStory() {
   return (
     <section className="relative isolate overflow-hidden px-4 py-28 sm:px-8">
-      <div className="absolute inset-0 -z-10 bg-background" />
-      <div className="nebula-cloud absolute inset-0 -z-10 opacity-50" />
-      <StarField density={90} />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-background via-transparent to-background" />
+      <div className="nebula-cloud absolute inset-0 -z-10 opacity-30" />
 
       <div className="mx-auto flex max-w-3xl flex-col gap-14">
         <div className="flex flex-col gap-5">
