@@ -1,0 +1,280 @@
+<body>
+    <div class="container">
+        <!-- Control Sidebar -->
+        <div class="sidebar">
+            <h1>Slow Current</h1>
+            <div class="subtitle">Sound as a slow current. Thin filaments carried by a seeded flow field that part around your cursor. Built for the Rise hero.</div>
+
+            <!-- Seed Section (ALWAYS KEEP THIS) -->
+            <div class="control-section">
+                <h3>Seed</h3>
+                <input type="number" id="seed-input" class="seed-input" value="12345" onchange="updateSeed()">
+                <div class="seed-controls">
+                    <button class="button secondary" onclick="previousSeed()">← Prev</button>
+                    <button class="button secondary" onclick="nextSeed()">Next →</button>
+                </div>
+                <button class="button tertiary regen-button" onclick="randomSeedAndUpdate()">↻ Random</button>
+            </div>
+
+            <!-- Parameters Section -->
+            <div class="control-section">
+                <h3>Parameters</h3>
+
+                <div class="control-group">
+                    <label>Speed</label>
+                    <div class="slider-container">
+                        <input type="range" id="speed" min="0" max="3" step="0.05" value="1" oninput="updateParam('speed', this.value)">
+                        <span class="value-display" id="speed-value">1</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Line count</label>
+                    <div class="slider-container">
+                        <input type="range" id="lines" min="500" max="12000" step="250" value="5000" oninput="updateParam('lines', this.value)">
+                        <span class="value-display" id="lines-value">5000</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Trail length</label>
+                    <div class="slider-container">
+                        <input type="range" id="trail" min="6" max="60" step="1" value="28" oninput="updateParam('trail', this.value)">
+                        <span class="value-display" id="trail-value">28</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Turbulence</label>
+                    <div class="slider-container">
+                        <input type="range" id="turbulence" min="0" max="1.6" step="0.05" value="0.85" oninput="updateParam('turbulence', this.value)">
+                        <span class="value-display" id="turbulence-value">0.85</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Cursor radius</label>
+                    <div class="slider-container">
+                        <input type="range" id="cursorRadius" min="40" max="420" step="10" value="180" oninput="updateParam('cursorRadius', this.value)">
+                        <span class="value-display" id="cursorRadius-value">180</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Headline calm</label>
+                    <div class="slider-container">
+                        <input type="range" id="calm" min="0" max="1" step="0.05" value="0" oninput="updateParam('calm', this.value)">
+                        <span class="value-display" id="calm-value">0</span>
+                    </div>
+                    <div class="hint">Previews how the field quiets behind the hero text.</div>
+                </div>
+            </div>
+
+            <!-- Colors Section -->
+            <div class="control-section">
+                <h3>Colors</h3>
+
+                <div class="color-group">
+                    <label>Background (off-black)</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="background" value="#08080f" oninput="updateColor('background', this.value)">
+                        <span class="color-value" id="background-value">#08080f</span>
+                    </div>
+                </div>
+
+                <div class="color-group">
+                    <label>Sand (main lines)</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="sand" value="#e6dccb" oninput="updateColor('sand', this.value)">
+                        <span class="color-value" id="sand-value">#e6dccb</span>
+                    </div>
+                </div>
+
+                <div class="color-group">
+                    <label>Accent (sandstone)</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="accent" value="#938f87" oninput="updateColor('accent', this.value)">
+                        <span class="color-value" id="accent-value">#938f87</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions Section (ALWAYS KEEP THIS) -->
+            <div class="control-section">
+                <h3>Actions</h3>
+                <div class="button-row">
+                    <button class="button" onclick="regenerate()">Regenerate</button>
+                    <button class="button" onclick="resetParameters()">Reset</button>
+                </div>
+                <div class="button-row">
+                    <button class="button secondary" onclick="downloadPNG()">Download PNG</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Canvas Area -->
+        <div class="canvas-area">
+            <div id="canvas-container">
+                <div class="loading">Initializing generative art...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════════════════════════════════
+        // SLOW CURRENT ENGINE (inlined from rise-web/src/lib/slow-current.js,
+        // the same code the site runs, so seeds match exactly)
+        // ═══════════════════════════════════════════════════════════════════════
+/*__ENGINE__*/
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // PARAMETERS
+        // ═══════════════════════════════════════════════════════════════════════
+
+        const W = 1600, H = 900; // 16:9, like a desktop hero
+
+        let params = {
+            seed: 12345,
+            speed: 1,
+            lines: 5000,
+            trail: 28,
+            turbulence: 0.85,
+            cursorRadius: 180,
+            calm: 0,
+            background: '#08080f',
+            sand: '#e6dccb',
+            accent: '#938f87'
+        };
+        let defaultParams = {...params};
+
+        let field;
+
+        function engineOptions() {
+            return {
+                seed: params.seed,
+                speed: params.speed,
+                lines: params.lines,
+                trail: params.trail,
+                turbulence: params.turbulence,
+                cursorRadius: params.cursorRadius,
+                background: params.background,
+                sand: params.sand,
+                accent: params.accent,
+                lineWidth: 1,
+                calm: { x: 0.5, y: 0.36, rx: 0.27, ry: 0.17, pad: 110, strength: params.calm }
+            };
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // P5.JS HOST
+        // ═══════════════════════════════════════════════════════════════════════
+
+        function setup() {
+            pixelDensity(1);
+            const canvas = createCanvas(W, H);
+            canvas.parent('canvas-container');
+            field = new SlowCurrent(engineOptions());
+            initializeSystem();
+
+            const el = canvas.elt;
+            el.addEventListener('pointermove', (e) => {
+                const r = el.getBoundingClientRect();
+                field.pointerMove((e.clientX - r.left) * (W / r.width), (e.clientY - r.top) * (H / r.height));
+            });
+            el.addEventListener('pointerleave', () => field.pointerLeave());
+
+            document.querySelector('.loading').style.display = 'none';
+        }
+
+        function initializeSystem() {
+            field.set(engineOptions());
+            field.init(W, H);
+        }
+
+        function draw() {
+            field.step();
+            field.render(drawingContext);
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // UI CONTROL HANDLERS
+        // ═══════════════════════════════════════════════════════════════════════
+
+        function updateParam(name, value) {
+            params[name] = parseFloat(value);
+            document.getElementById(name + '-value').textContent = value;
+            // seed / lines / trail rebuild the system; the rest apply live
+            field.set(engineOptions());
+        }
+
+        function updateColor(name, value) {
+            params[name] = value;
+            document.getElementById(name + '-value').textContent = value;
+            field.set(engineOptions());
+        }
+
+        function regenerate() {
+            initializeSystem();
+        }
+
+        function downloadPNG() {
+            saveCanvas('slow-current-seed-' + params.seed, 'png');
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // SEED CONTROL FUNCTIONS - ALWAYS KEEP THESE
+        // ═══════════════════════════════════════════════════════════════════════
+
+        function updateSeedDisplay() {
+            document.getElementById('seed-input').value = params.seed;
+        }
+
+        function updateSeed() {
+            let input = document.getElementById('seed-input');
+            let newSeed = parseInt(input.value);
+            if (newSeed && newSeed > 0) {
+                params.seed = newSeed;
+                initializeSystem();
+            } else {
+                updateSeedDisplay();
+            }
+        }
+
+        function previousSeed() {
+            params.seed = Math.max(1, params.seed - 1);
+            updateSeedDisplay();
+            initializeSystem();
+        }
+
+        function nextSeed() {
+            params.seed = params.seed + 1;
+            updateSeedDisplay();
+            initializeSystem();
+        }
+
+        function randomSeedAndUpdate() {
+            params.seed = Math.floor(Math.random() * 999999) + 1;
+            updateSeedDisplay();
+            initializeSystem();
+        }
+
+        function resetParameters() {
+            params = {...defaultParams};
+            for (const k of ['speed', 'lines', 'trail', 'turbulence', 'cursorRadius', 'calm']) {
+                document.getElementById(k).value = params[k];
+                document.getElementById(k + '-value').textContent = params[k];
+            }
+            for (const k of ['background', 'sand', 'accent']) {
+                document.getElementById(k).value = params[k];
+                document.getElementById(k + '-value').textContent = params[k];
+            }
+            updateSeedDisplay();
+            initializeSystem();
+        }
+
+        window.addEventListener('load', function() {
+            updateSeedDisplay();
+        });
+    </script>
+</body>
+</html>

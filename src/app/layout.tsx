@@ -65,7 +65,7 @@ export default function RootLayout({
       lang="en"
       className={`${italiana.variable} ${sora.variable} ${plexMono.variable} h-full antialiased`}
     >
-      <body className="grain min-h-full flex flex-col bg-background text-foreground selection:bg-primary">
+      <body className="grain min-h-full flex flex-col text-foreground selection:bg-primary">
         <LoadingScreen />
         <CustomCursor />
         {children}

@@ -96,7 +96,7 @@ html {
 }
 
 body {
-  background: var(--background);
+  /* No body fill: <html> paints the off-black, so the fixed Slow Current canvas (z -10) shows through. */
   color: var(--foreground);
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;

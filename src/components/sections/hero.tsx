@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
 import { ArrowUpRight, PlayCircle, ShieldCheck, Sparkles } from "lucide-react";
 import { MagneticButton } from "@/components/ui/magnetic-button";
-import { StarField } from "@/components/ui/star-field";
 import { HeroQuoteForm } from "@/components/sections/hero-quote-form";
 import { cn } from "@/lib/utils";
 
@@ -39,14 +38,23 @@ export function Hero() {
       ref={sectionRef}
       className="relative isolate flex min-h-screen items-center overflow-hidden pt-32 pb-24"
     >
-      <div className="nebula-cloud absolute inset-0 -z-20 opacity-70" />
-      <StarField />
+      <div className="nebula-cloud absolute inset-0 -z-20 opacity-35" />
+      {/* Soft off-black pool behind the copy so the headline always reads cleanly over the field. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse 46% 30% at 50% 30%, rgb(10 12 11 / 0.72), rgb(10 12 11 / 0.35) 55%, transparent 80%)",
+        }}
+      />
       <motion.div
         className="pointer-events-none absolute inset-0 -z-10"
         style={{ background: lightBackground }}
       />
 
       <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center gap-8 px-4 text-center sm:px-8">
+        <div id="hero-copy" className="flex flex-col items-center gap-8">
         <motion.span
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -79,6 +87,7 @@ export function Hero() {
         >
           Rise Websites creates high-converting websites that help businesses stand out, attract more customers, and generate more leads.
         </motion.p>
+        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}

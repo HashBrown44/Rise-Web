@@ -12,6 +12,7 @@ import { PaymentReturnBanner } from "@/components/checkout/payment-return-banner
 import { JsonLd } from "@/components/seo/json-ld";
 import { pageMetadata } from "@/lib/seo";
 import { homePageGraph } from "@/lib/structured-data";
+import { SlowCurrentBackground } from "@/components/ui/slow-current-bg";
 
 const HOME_SEO = {
   path: "/",
@@ -26,6 +27,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={homePageGraph(HOME_SEO)} />
+      <SlowCurrentBackground calmSelector="#hero-copy" focusSelector="#top" />
       <PaymentReturnBanner />
       <Navbar />
       <main className="flex-1">
